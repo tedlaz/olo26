@@ -962,10 +962,11 @@ def expense_pay(expense_id):
             )
             if request.form.get("preview"):
                 # Receipt only: build it from the would-be payment, then discard everything.
+                # Sent as a download: a browser's PDF viewer "save" re-fetches the URL with GET.
                 pdf, name = create_payment_receipt(payment), f"pliromi-{payment.number}.pdf"
                 db.session.rollback()
                 return send_file(
-                    BytesIO(pdf), mimetype="application/pdf", as_attachment=False, download_name=name
+                    BytesIO(pdf), mimetype="application/pdf", as_attachment=True, download_name=name
                 )
             db.session.commit()
             flash(f"Καταχωρήθηκε η πληρωμή αρ. {payment.number}.", "success")

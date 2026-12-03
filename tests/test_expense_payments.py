@@ -137,6 +137,7 @@ def test_payment_routes_guard_cash_and_print(app, client):
         f"/expenses/{expense_id}/pay", data={"date": "2026-01-15", "amount": "50", "preview": "1"}
     )
     assert preview.mimetype == "application/pdf"
+    assert "attachment; filename=pliromi-1.pdf" in preview.headers["Content-Disposition"]
     with app.app_context():
         assert db.session.scalar(db.select(ExpensePayment)) is None
     response = client.post(
