@@ -133,6 +133,12 @@ def test_payment_routes_guard_cash_and_print(app, client):
         f"/expenses/{expense_id}/pay", data={"date": "2026-01-15", "amount": "70"}
     )
     assert "Το ταμείο δεν επαρκεί" in no_cash.text
+    preview = client.post(
+        f"/expenses/{expense_id}/pay", data={"date": "2026-01-15", "amount": "50", "preview": "1"}
+    )
+    assert preview.mimetype == "application/pdf"
+    with app.app_context():
+        assert db.session.scalar(db.select(ExpensePayment)) is None
     response = client.post(
         f"/expenses/{expense_id}/pay",
         data={"date": "2026-01-15", "amount": "50", "notes": "1η δόση"},

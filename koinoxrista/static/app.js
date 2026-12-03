@@ -232,6 +232,15 @@
     if (showInModal(event.detail.serverResponse)) event.detail.shouldSwap = false;
   });
 
+  // htmx boost ignores formtarget: let the browser submit those natively (e.g. receipt in a new tab).
+  document.addEventListener(
+    "submit",
+    function (event) {
+      if (event.submitter && event.submitter.formTarget) event.stopPropagation();
+    },
+    true,
+  );
+
   document.addEventListener("submit", async function (event) {
     const form = event.target.closest("form[data-backup-download]");
     if (!form || !window.fetch) return;

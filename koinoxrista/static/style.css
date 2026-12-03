@@ -812,6 +812,15 @@ label.checkbox {
   margin: 0;
 }
 
+.form-actions {
+  justify-content: flex-end;
+}
+
+.success-button {
+  border-color: var(--success);
+  background: var(--success);
+}
+
 .inline-form > input,
 .inline-form > select {
   flex: 1 1 180px;
